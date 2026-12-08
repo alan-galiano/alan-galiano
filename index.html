@@ -635,7 +635,7 @@ html{scroll-padding-top:70px;}
   <div class="sec-label">📍 Nuevo · Punto de Venta</div>
   <div class="sec-title">Ahora también podés <em>venir a buscarlo</em></div>
   <p style="max-width:600px;margin:0 auto 36px;color:#ccc;font-size:1.05rem;line-height:1.6;">
-    Sumamos un local propio para que retires tu garrafa o cilindro en el momento, sin esperar el reparto. El reparto a domicilio sigue funcionando <strong style="color:var(--dorado);">los 365 días, de 6 a 20hs</strong>, como siempre.
+    Sumamos un local propio para que retires tu garrafa o cilindro en el momento, sin esperar el reparto. El reparto a domicilio sigue funcionando <strong style="color:var(--dorado);">los 365 días, de 7 a 20 hs aprox.</strong>, como siempre.
   </p>
   <div style="max-width:460px;margin:0 auto 32px;display:flex;gap:32px;flex-wrap:wrap;justify-content:center;text-align:left;">
     <div>
@@ -676,7 +676,7 @@ html{scroll-padding-top:70px;}
     </a>
     <a class="c-btn c-btn-tel" href="tel:+5493425331010">📞 Llamar directo</a>
   </div>
-  <div class="horario">Atiendo de <strong>6:00 a 20:00hs</strong> · <strong>Stock permanente, siempre disponible</strong></div>
+  <div class="horario">Atiendo de <strong>7 a 20 hs aprox.</strong> · <strong>Stock permanente, siempre disponible</strong></div>
 </section>
 
 <footer>
@@ -687,7 +687,7 @@ html{scroll-padding-top:70px;}
 
     <div style="border-bottom:1px solid #333; padding:20px 0;">
       <h3 style="color:#F6E606; margin:0 0 8px; font-size:1.1rem;">¿Trabajás todos los días?</h3>
-      <p style="color:#ccc; margin:0; line-height:1.6;">Sí, trabajo los <strong style="color:#fff;">365 días del año</strong>, de 6 a 20 hs. Sin excepciones.</p>
+      <p style="color:#ccc; margin:0; line-height:1.6;">Sí, trabajo los <strong style="color:#fff;">365 días del año</strong>, de 7 a 20 hs aprox. Si ya es tarde, escribime igual y te confirmo si llego ese día.</p>
     </div>
 
     <div style="border-bottom:1px solid #333; padding:20px 0;">
@@ -903,14 +903,18 @@ body{padding-bottom:64px;}
   var est = document.getElementById('lioEstado');
   var cta = document.getElementById('lioBarCta');
   var TEL = '5493425331010';
-  if (abierto) {
+  if (h === 19) {
+    est.innerHTML = '🟡 <b>Últimos repartos del día</b> · Escribime y te confirmo si llego hoy';
+    cta.textContent = 'Consultar';
+    cta.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent('Hola Alan! ¿Llegás a traerme gas hoy?');
+  } else if (abierto) {
     est.innerHTML = '🟢 <b>Disponible ahora</b> · ¿Sin gas? Te respondo en minutos';
     cta.textContent = '🚨 Pedido urgente';
     cta.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent('Hola Alan! Me quedé sin gas, necesito un pedido urgente 🙏');
   } else {
-    est.innerHTML = '🌙 Fuera de horario — <b>mañana a las 7 te respondo primero</b>';
+    est.innerHTML = '🌙 Fuera de horario — <b>' + (h < 7 ? 'hoy' : 'mañana') + ' a las 7 te respondo primero</b>';
     cta.textContent = 'Dejar mi pedido';
-    cta.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent('Hola Alan! Te dejo mi pedido para mañana:');
+    cta.href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent('Hola Alan! Te dejo mi pedido para ' + (h < 7 ? 'hoy' : 'mañana') + ':');
   }
   /* --- Calculadora (tabla calibrada con datos reales de Alan) --- */
   var TABLA = {
