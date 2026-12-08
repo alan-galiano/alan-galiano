@@ -783,7 +783,8 @@ function confirmarPedido() {
     '\n\nProductos:\n' + prods +
     '\n\nTOTAL: $' + total.toLocaleString('es-AR') +
     '\nPago: ' + pago +
-    '\n\nPrecio web aplicado';
+    '\n\nPrecio web aplicado' +
+    '\nHorario de entrega aprox. (7 a 20 hs), sujeto a zona';
   window.open('https://wa.me/5493425331010?text=' + encodeURIComponent(msg), '_blank');
 }
 
